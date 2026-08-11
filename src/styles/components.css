@@ -755,3 +755,21 @@ main { padding: 30px 26px 72px; }
 .pres-stage .close-chain { margin-bottom: 20px; }
 .pres-stage .close-limits { margin-top: 18px; }
 .pres-stage .close-final { margin-top: 20px; font-size: 1.08rem; }
+
+/* ─────────────── presenter: fill the screen, keep a clean margin ─────────────── */
+.pres-stage { padding: 18px 26px 24px; }
+.pres-frame { max-width: 1560px; }
+
+/* persistent identity on every stage */
+.pres-brand { display: flex; align-items: center; gap: 9px; padding-right: 18px; margin-right: 4px;
+  border-right: 1px solid var(--ink-3); flex: none; }
+.pres-mark { display: grid; grid-template-columns: repeat(3, 3px); gap: 2.5px; align-items: end; height: 17px; }
+.pres-mark i { display: block; width: 3px; border-radius: 1px; }
+.pres-mark i:nth-child(1) { height: 10px; background: #c9738c; }
+.pres-mark i:nth-child(2) { height: 16px; background: var(--burgundy); }
+.pres-mark i:nth-child(3) { height: 7px; background: var(--brass); }
+.pres-brand-t { display: flex; flex-direction: column; line-height: 1.25; }
+.pres-brand-t strong { font-size: .62rem; letter-spacing: .1em; font-weight: 700; color: #efe9ee; }
+.pres-brand-t em { font-style: normal; font-size: .58rem; letter-spacing: .04em; color: #a394a6; }
+
+@media (max-width: 1100px) { .pres-brand { display: none; } }

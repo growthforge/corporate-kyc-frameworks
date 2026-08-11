@@ -17,6 +17,14 @@ export function PresenterShell({ scene, onPrev, onNext, onExit, showHint, childr
   return (
     <div className="pres">
       <div className="pres-bar no-print">
+        <div className="pres-brand" aria-hidden="true">
+          <span className="pres-mark"><i /><i /><i /></span>
+          <span className="pres-brand-t">
+            <strong>CORPORATE KYC FRAMEWORKS</strong>
+            <em>McArthurGlen · Designer Outlet Context</em>
+          </span>
+        </div>
+
         <div className="pres-meta">
           <span className="pres-n mono">
             {String(scene + 1).padStart(2, '0')} / {String(PRESENTER_SCENES.length).padStart(2, '0')}
