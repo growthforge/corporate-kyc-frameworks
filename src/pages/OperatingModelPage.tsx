@@ -1,9 +1,8 @@
 import { OPERATING_MODEL } from '../data/operatingModel'
 import { OperatingModel } from '../components/operating-model/OperatingModel'
 import { SectionHeader } from '../components/common/SectionHeader'
-import { FIRST_LINE_NOTE } from '../data/company'
 
-export function OperatingModelPage() {
+export function OperatingModelPage({ presenting }: { presenting?: boolean }) {
   return (
     <div className="wrap">
       <SectionHeader
@@ -11,8 +10,13 @@ export function OperatingModelPage() {
         title={OPERATING_MODEL.title}
         lede={OPERATING_MODEL.intro}
       />
-      <OperatingModel />
-      <p className="disclaimer soft">{FIRST_LINE_NOTE}</p>
+
+      <p className="basis">
+        Built from the published role description only. The grouping is mine; McArthurGlen&rsquo;s
+        own operating model, systems and approval routes are not public and are not represented here.
+      </p>
+
+      <OperatingModel presenting={presenting} />
     </div>
   )
 }

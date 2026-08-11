@@ -16,5 +16,5 @@ export const PRESENTER_SCENES: Scene[] = [
   { route: 'process-maps',    title: 'Corporate onboarding', note: 'Entity, ownership, control, screening, evidence, decision.', focus: 'onboarding' },
   { route: 'walkthroughs',    title: 'Judgement in sequence', note: 'Known, question, evidence, judgement, decision.', focus: 'brand' },
   { route: 'scenarios',       title: 'Proportionate decisions', note: 'Not every complex structure is high risk.' },
-  { route: 'role-alignment',  title: 'Role alignment',       note: 'Published responsibilities against the framework.' },
+  { route: 'role-alignment',  title: 'What this was built from', note: 'Public material and the published role — and what is deliberately left out.' },
 ]

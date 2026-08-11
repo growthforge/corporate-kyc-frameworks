@@ -2,6 +2,10 @@ export interface EcosystemGroup {
   id: string
   label: string
   short: string
+  /** the forms this counterparty actually takes — shown on the node */
+  forms: string[]
+  /** the single question this group forces */
+  ask: string
   what: string
   points: string[]
   questions: string[]
@@ -24,6 +28,8 @@ export const ECOSYSTEM: Ecosystem = {
   "groups": [
     {
       "id": "business-units",
+      "forms": ["Leasing teams", "Deal timing", "Change events"],
+      "ask": "Where does the file hand over?",
       "label": "Regional business units",
       "short": "Leasing teams who originate the relationship",
       "what": "The destinations and their leasing teams originate almost every counterparty relationship. They agree the commercial terms, hold the day-to-day contact and are usually the first to know when something about a counterparty changes.",
@@ -43,6 +49,8 @@ export const ECOSYSTEM: Ecosystem = {
     },
     {
       "id": "brand-partners",
+      "forms": ["Subsidiary", "Franchisee", "Licensee", "Distributor", "Operator"],
+      "ask": "Which entity signs?",
       "label": "Brand Partners & tenants",
       "short": "The entity on the lease, not the fascia",
       "what": "The occupier of the unit. The brand on the shopfront may be operating through its own subsidiary, a franchisee, a licensee, a distributor or a third-party retail operator — and only one of those signs the lease.",
@@ -62,6 +70,8 @@ export const ECOSYSTEM: Ecosystem = {
     },
     {
       "id": "owners-guarantors",
+      "forms": ["Shareholders", "Beneficial owners", "Parent guarantor", "Nominee / trust"],
+      "ask": "Who controls it?",
       "label": "Owners & guarantors",
       "short": "Controllers behind the contracting entity",
       "what": "Behind the occupier sit its shareholders, its ultimate beneficial owners and, in outlet leasing to international brands, frequently an overseas parent guaranteeing the obligations. Each is a counterparty in its own right.",
@@ -81,6 +91,8 @@ export const ECOSYSTEM: Ecosystem = {
     },
     {
       "id": "suppliers",
+      "forms": ["Contractors", "Fit-out", "Consultants", "Agents"],
+      "ask": "What is the fee actually for?",
       "label": "Suppliers & service providers",
       "short": "Development and operating supply chain",
       "what": "Construction and fit-out contractors and their subcontractors, planning and permitting consultants, local agents and intermediaries, and the service and marketing vendors that keep the destinations running.",
@@ -100,6 +112,8 @@ export const ECOSYSTEM: Ecosystem = {
     },
     {
       "id": "capital",
+      "forms": ["JV partners", "Funds & GPs", "Buyers / sellers", "Lenders"],
+      "ask": "Whose capital sits above it?",
       "label": "Capital partners & lenders",
       "short": "JV partners, funds, buyers and lenders",
       "what": "Institutional co-investors, fund vehicles and their managers, incoming and outgoing owners of whole destinations, and financing banks. In this sector the ownership above an asset can change while the management relationship continues.",

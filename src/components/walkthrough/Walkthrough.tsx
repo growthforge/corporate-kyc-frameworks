@@ -12,9 +12,9 @@ const CAPTION: Record<string, string> = {
   DECISION: 'What is recorded',
 }
 
-export function Walkthrough({ wt }: { wt: WT }) {
-  const [shown, setShown] = useState(1)
-  useEffect(() => setShown(1), [wt.id])
+export function Walkthrough({ wt, presenting = false }: { wt: WT; presenting?: boolean }) {
+  const [shown, setShown] = useState(presenting ? wt.steps.length : 1)
+  useEffect(() => setShown(presenting ? wt.steps.length : 1), [wt.id, presenting, wt.steps.length])
 
   const total = wt.steps.length
   const done = shown >= total
@@ -45,15 +45,17 @@ export function Walkthrough({ wt }: { wt: WT }) {
             <p className="eyebrow">The point this proves</p>
             <p className="wt-core">{wt.corePoint}</p>
           </div>
-          <div className="wt-ctrl">
-            <span className="wt-count mono">{shown} / {total}</span>
-            <button className="btn sm" onClick={() => setShown((s) => Math.min(s + 1, total))} disabled={done}>
-              {done ? 'Complete' : 'Reveal next'}
-            </button>
-            <button className="icon-btn" onClick={() => setShown(1)} aria-label="Reset walk-through">
-              <RotateCcw size={14} aria-hidden="true" />
-            </button>
-          </div>
+          {presenting ? null : (
+            <div className="wt-ctrl">
+              <span className="wt-count mono">{shown} / {total}</span>
+              <button className="btn sm" onClick={() => setShown((s) => Math.min(s + 1, total))} disabled={done}>
+                {done ? 'Complete' : 'Reveal next'}
+              </button>
+              <button className="icon-btn" onClick={() => setShown(1)} aria-label="Reset walk-through">
+                <RotateCcw size={14} aria-hidden="true" />
+              </button>
+            </div>
+          )}
         </div>
 
         <ol className="wt-track">

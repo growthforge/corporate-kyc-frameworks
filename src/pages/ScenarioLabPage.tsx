@@ -6,7 +6,7 @@ import { DecisionSpectrum } from '../components/scenarios/DecisionSpectrum'
 import { DetailDrawer } from '../components/common/DetailDrawer'
 import { SectionHeader } from '../components/common/SectionHeader'
 
-export function ScenarioLabPage() {
+export function ScenarioLabPage({ presenting }: { presenting?: boolean }) {
   const [open, setOpen] = useState<string | null>(null)
   const [filter, setFilter] = useState<Decision | null>(null)
 
@@ -33,9 +33,9 @@ export function ScenarioLabPage() {
         {filter ? `${shown.length} scenario${shown.length === 1 ? '' : 's'} reaching ${filter}` : `${SCENARIOS.length} illustrative scenarios`}
       </p>
 
-      <div className="grid g3 sc-grid">
+      <div className={`grid g3 sc-grid${presenting ? ' presenting' : ''}`}>
         {shown.map((x) => (
-          <ScenarioCard key={x.id} s={x} onOpen={() => setOpen(x.id)} />
+          <ScenarioCard key={x.id} s={x} onOpen={() => setOpen(x.id)} presenting={presenting} />
         ))}
       </div>
 

@@ -92,13 +92,13 @@ export default function App() {
   const page = (() => {
     switch (route) {
       case 'counterparties':  return <CounterpartiesPage />
-      case 'operating-model': return <OperatingModelPage />
+      case 'operating-model': return <OperatingModelPage presenting={state.presenter} />
       case 'process-maps':    return <ProcessMapsPage focus={focus} />
-      case 'walkthroughs':    return <WalkthroughsPage focus={focus} />
-      case 'scenarios':       return <ScenarioLabPage />
+      case 'walkthroughs':    return <WalkthroughsPage focus={focus} presenting={state.presenter} />
+      case 'scenarios':       return <ScenarioLabPage presenting={state.presenter} />
       case 'red-flags':       return <RedFlagsPage />
       case 'jargon':          return <JargonPage />
-      case 'role-alignment':  return <RoleAlignmentPage />
+      case 'role-alignment':  return <RoleAlignmentPage presenting={state.presenter} />
       default:                return <OverviewPage onPresenter={enterPresenter} />
     }
   })()

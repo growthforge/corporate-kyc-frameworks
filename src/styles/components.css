@@ -609,3 +609,89 @@ main { padding: 30px 26px 72px; }
 
 .wrap.full { max-width: none; }
 .pres-stage .wrap.full { max-width: none; }
+
+/* ─────────────── counterparty universe: platform over populations ─────────────── */
+.eco2 { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-2); padding: 20px 20px 18px; box-shadow: var(--shadow); }
+.eco2-platform { background: var(--ink); color: #efe9ee; border-radius: var(--r); padding: 14px 20px; text-align: center; }
+.eco2-plabel { display: block; font-size: .58rem; letter-spacing: .16em; text-transform: uppercase; color: #a394a6; margin-bottom: 5px; }
+.eco2-platform strong { display: block; font-size: 1.06rem; font-weight: 650; }
+.eco2-platform em { display: block; font-style: normal; font-size: .78rem; color: #a394a6; margin-top: 3px; }
+.eco2-links { display: block; width: 100%; height: 34px; }
+.eco2-links path { fill: none; stroke: var(--line); stroke-width: 1.3; vector-effect: non-scaling-stroke; }
+
+.eco2-cols { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.eco2-col { width: 100%; height: 100%; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 7px;
+  background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r); padding: 13px 13px 11px;
+  transition: border-color .13s, background .13s, transform .13s; }
+.eco2-col:hover { border-color: #cdbecd; transform: translateY(-1px); }
+.eco2-col.on { border-color: var(--burgundy); background: var(--burgundy-wash); }
+.eco2-h { font-size: .875rem; font-weight: 650; line-height: 1.28; }
+.eco2-s { font-size: .74rem; color: var(--muted); line-height: 1.4; }
+.eco2-forms { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+.eco2-forms em { font-style: normal; font-size: .68rem; background: var(--card); border: 1px solid var(--line);
+  border-radius: 999px; padding: 2px 8px; color: var(--text-soft); }
+.eco2-col.on .eco2-forms em { border-color: #e0bcc8; }
+.eco2-ask { margin-top: auto; padding-top: 9px; border-top: 1px solid var(--line);
+  font-size: .73rem; font-weight: 620; color: var(--burgundy-dark); line-height: 1.35; }
+
+@media (max-width: 1150px) {
+  .eco2-cols { grid-template-columns: repeat(3, 1fr); }
+  .eco2-links { display: none; }
+}
+@media (max-width: 720px) { .eco2-cols { grid-template-columns: 1fr; } }
+
+/* the standing "this is what I could see" statement — used where a screen could be
+   mistaken for a description of how McArthurGlen actually works */
+.basis { font-size: .8rem; color: var(--text-soft); background: var(--brass-wash);
+  border-left: 3px solid var(--brass); border-radius: 0 var(--r) var(--r) 0;
+  padding: 10px 14px; margin-bottom: 16px; line-height: 1.55; max-width: 82ch; }
+.pres-stage .basis { margin-bottom: 12px; padding: 8px 13px; font-size: .78rem; }
+.om-head:disabled { cursor: default; }
+.sc2-why { font-size: .8rem; color: var(--text-soft); line-height: 1.5; padding-top: 9px;
+  border-top: 1px solid var(--line-2); }
+.sc-grid.presenting .sc2 { cursor: default; }
+.sc-grid.presenting .sc2:hover { transform: none; border-color: var(--line); }
+
+/* ─────────────── closing screen ─────────────── */
+.close-chain { margin-bottom: 18px; }
+.close-chain .eyebrow { margin-bottom: 10px; }
+.cc { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.cc li { display: flex; flex-direction: column; gap: 7px; background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--r-2); padding: 13px 14px; box-shadow: var(--shadow); position: relative; }
+.cc li::after { content: ''; position: absolute; right: -7px; top: 50%; width: 8px; height: 1px; background: var(--line); }
+.cc li:last-child::after { display: none; }
+.cc-n { font-size: .66rem; color: var(--brass); font-weight: 700; letter-spacing: .08em; }
+.cc-t strong { display: block; font-size: .87rem; line-height: 1.3; }
+.cc-t em { display: block; font-style: normal; font-size: .775rem; color: var(--text-soft); margin-top: 4px; line-height: 1.46; }
+
+.close-h { font-size: 1rem; margin: 22px 0 10px; }
+.close-limits { margin-top: 20px; background: var(--bg); border-radius: var(--r-2); padding: 15px 17px; }
+.close-limits ul { margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; }
+.close-limits li { font-size: .845rem; color: var(--text-soft); line-height: 1.55; padding-left: 15px; position: relative; }
+.close-limits li::before { content: ''; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: var(--brass); }
+.close-final { margin-top: 18px; font-size: 1rem; line-height: 1.6; color: var(--text); font-weight: 520;
+  border-left: 3px solid var(--burgundy); padding-left: 14px; max-width: 76ch; }
+.pres-stage .close-final { font-size: 1.04rem; }
+@media (max-width: 1150px) { .cc { grid-template-columns: repeat(2, 1fr); } .cc li::after { display: none; } }
+
+/* presenter density: everything visible at once, nothing to click, no scrolling */
+.om-body.tight { grid-template-columns: 1fr; padding-top: 8px; padding-bottom: 12px; }
+.pres-stage .om-layer { border-radius: var(--r); }
+.pres-stage .om-chips li { font-size: .7rem; }
+.pres-stage .sc-grid.presenting { gap: 8px; }
+.pres-stage .sc-grid.presenting .sc2 { padding: 11px 12px 11px 17px; gap: 5px; }
+.pres-stage .sc-grid.presenting .sc2-title { font-size: .86rem; }
+.pres-stage .sc-grid.presenting .sc2-matters { font-size: .765rem; line-height: 1.46; }
+.pres-stage .spectrum { margin-bottom: 12px; }
+.pres-stage .sp-cell { padding: 11px 13px; }
+.pres-stage .wt-step, .pres-stage .wt-card { padding: 10px 13px; }
+.pres-stage .wt-track { margin-top: 10px; }
+.pres-stage .wt-node { padding-bottom: 9px; }
+.pres-stage .wt-card p { font-size: .83rem; line-height: 1.5; }
+.pres-stage .wt-lead { padding: 11px 15px; }
+/* the layer summary already states the work; the chips are detail for the explorable view */
+.pres-stage .om-chips { display: none; }
+.pres-stage .om-head { padding: 10px 18px; }
+.pres-stage .om-body.tight { padding: 0 18px 12px 62px; }
+.pres-stage .om-letter { width: 26px; height: 26px; font-size: .78rem; }
+.pres-stage .om-head-t strong { font-size: .95rem; }

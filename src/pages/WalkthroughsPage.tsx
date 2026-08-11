@@ -3,7 +3,7 @@ import { WALKTHROUGHS } from '../data/walkthroughs'
 import { Walkthrough } from '../components/walkthrough/Walkthrough'
 import { SectionHeader } from '../components/common/SectionHeader'
 
-export function WalkthroughsPage({ focus }: { focus?: string }) {
+export function WalkthroughsPage({ focus, presenting }: { focus?: string; presenting?: boolean }) {
   const [id, setId] = useState(WALKTHROUGHS[0].id)
 
   useEffect(() => {
@@ -36,7 +36,7 @@ export function WalkthroughsPage({ focus }: { focus?: string }) {
         ))}
       </div>
 
-      <Walkthrough wt={wt} />
+      <Walkthrough wt={wt} presenting={presenting} />
     </div>
   )
 }
