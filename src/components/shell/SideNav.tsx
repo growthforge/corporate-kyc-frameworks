@@ -1,0 +1,43 @@
+import { ROUTES, buildHash, type RouteId } from '../../app/routes'
+
+interface Props {
+  current: RouteId
+  open: boolean
+  onNavigate: () => void
+}
+
+export function SideNav({ current, open, onNavigate }: Props) {
+  return (
+    <aside className={`sidenav no-print${open ? ' open' : ''}`} id="sidenav">
+      <a className="brand" href={buildHash('overview')} onClick={onNavigate}>
+        <span className="brand-mark" aria-hidden="true">
+          <i /><i /><i />
+        </span>
+        <span className="brand-text">
+          <strong>CORPORATE KYC</strong>
+          <strong>FRAMEWORKS</strong>
+          <em>McArthurGlen · Designer Outlet Context</em>
+        </span>
+      </a>
+
+      <nav className="nav" aria-label="Sections">
+        {ROUTES.map((r) => (
+          <a
+            key={r.id}
+            className={`nav-item${current === r.id ? ' on' : ''}`}
+            href={buildHash(r.id)}
+            aria-current={current === r.id ? 'page' : undefined}
+            onClick={onNavigate}
+          >
+            <span className="nav-n">{r.n}</span>
+            <span className="nav-l">{r.label}</span>
+          </a>
+        ))}
+      </nav>
+
+      <p className="nav-foot">
+        Based on public information and the published role. Not McArthurGlen&rsquo;s internal procedures.
+      </p>
+    </aside>
+  )
+}
