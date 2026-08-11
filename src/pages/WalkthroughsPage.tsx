@@ -31,7 +31,7 @@ export function WalkthroughsPage({ focus }: { focus?: string }) {
             className={`pm-tab${w.id === id ? ' on' : ''}`}
             onClick={() => setId(w.id)}
           >
-            {w.title}
+            {w.tab}
           </button>
         ))}
       </div>

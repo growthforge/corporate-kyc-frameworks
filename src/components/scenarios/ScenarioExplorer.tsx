@@ -1,45 +1,42 @@
 import type { Scenario } from '../../data/scenarios'
-import { Tag } from '../common/Tag'
-
-const DEC_TONE: Record<string, 'good' | 'brass' | 'warn' | 'bad'> = {
-  PROCEED: 'good',
-  'PROCEED SUBJECT TO': 'brass',
-  'DO NOT APPROVE YET': 'warn',
-  ESCALATE: 'bad',
-}
+import { DEC_CLASS } from './DecisionSpectrum'
 
 export function ScenarioExplorer({ s }: { s: Scenario }) {
   return (
-    <div className="detail">
-      <p className="illus-note">Illustrative scenario. Not a real counterparty.</p>
+    <div className="scx">
+      <p className="illus-note">Illustrative scenario · not a real counterparty</p>
 
-      <h4 className="detail-h">What we know</h4>
-      <ul className="detail-list">
-        {s.known.map((k, i) => <li key={i}>{k}</li>)}
-      </ul>
-
-      <h4 className="detail-h">What matters</h4>
-      <p className="detail-p">{s.matters}</p>
-
-      <h4 className="detail-h">What is missing</h4>
-      <ul className="detail-list gap-list">
-        {s.missing.map((m, i) => <li key={i}>{m}</li>)}
-      </ul>
-
-      <h4 className="detail-h">What I would investigate</h4>
-      <ul className="detail-list q">
-        {s.investigate.map((v, i) => <li key={i}>{v}</li>)}
-      </ul>
-
-      <div className="sc-decision">
-        <Tag tone={DEC_TONE[s.decision]}>{s.decision}</Tag>
-        <p>{s.decisionWhy}</p>
+      {/* the analytical grid: facts against gaps, then the pivot and the actions */}
+      <div className="scx-grid">
+        <section className="scx-q known">
+          <p className="eyebrow">What we know</p>
+          <ul>{s.known.map((k, i) => <li key={i}>{k}</li>)}</ul>
+        </section>
+        <section className="scx-q missing">
+          <p className="eyebrow">What is missing</p>
+          <ul>{s.missing.map((m, i) => <li key={i}>{m}</li>)}</ul>
+        </section>
       </div>
 
-      <div className="detail-note">
+      <section className="scx-pivot">
+        <p className="eyebrow">What actually changes the decision</p>
+        <p>{s.matters}</p>
+      </section>
+
+      <section className="scx-actions">
+        <p className="eyebrow">What I would investigate</p>
+        <ol>{s.investigate.map((v, i) => <li key={i}>{v}</li>)}</ol>
+      </section>
+
+      <section className={`scx-dec ${DEC_CLASS[s.decision]}`}>
+        <span className="scx-dec-tag">{s.decision}</span>
+        <p>{s.decisionWhy}</p>
+      </section>
+
+      <section className="scx-prop">
         <p className="eyebrow">Proportionality</p>
         <p>{s.proportionality}</p>
-      </div>
+      </section>
     </div>
   )
 }

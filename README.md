@@ -22,9 +22,13 @@ Sections:
 1. **Overview** — the framework and its public context
 2. **Business & Counterparties** — the relationship map, and why the brand is not the counterparty
 3. **KYC Operating Model** — published responsibilities translated into four layers
-4. **Process Maps** — corporate onboarding, ownership & control, screening investigation, lifecycle triggers
-5. **Walk-throughs** — known → question → evidence → judgement → decision
-6. **Scenario Lab** — illustrative scenarios with proportionate, varied outcomes
+4. **Process Maps** — four swimlane diagrams. Lanes show *who holds each step*, so the hand-offs
+   between the business, the central analysis, external evidence and review are visible rather
+   than implied. Corporate onboarding, ownership & control, screening investigation, lifecycle triggers
+5. **Walk-throughs** — a stage spine and timeline showing judgement developing:
+   known → question → evidence → judgement → decision
+6. **Scenario Lab** — a decision spectrum across four outcome forms, with each case broken into
+   what is known, what is missing, what actually moves the decision, and what to investigate
 7. **Red Flags & Triggers** — signal, why it matters, and what makes it more or less concerning
 8. **Jargon Decoder** — the vocabulary in plain terms
 9. **Role Alignment** — published role areas mapped to the framework

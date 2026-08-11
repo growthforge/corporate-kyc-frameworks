@@ -2,6 +2,7 @@ import { ArrowRight, Presentation } from 'lucide-react'
 import { COMPANY, ROLE_AREAS, FIRST_LINE_NOTE } from '../data/company'
 import { StatStrip } from '../components/common/StatStrip'
 import { buildHash } from '../app/routes'
+import { SECTION_INDEX } from '../data/sectionIndex'
 
 export function OverviewPage({ onPresenter }: { onPresenter: () => void }) {
   return (
@@ -49,6 +50,22 @@ export function OverviewPage({ onPresenter }: { onPresenter: () => void }) {
           <ul className="ov-areas">
             {ROLE_AREAS.map((a) => <li key={a}>{a}</li>)}
           </ul>
+        </div>
+      </section>
+
+      <section className="ov-index">
+        <p className="eyebrow">What is in the framework</p>
+        <div className="ovx">
+          {SECTION_INDEX.map((c) => (
+            <a key={c.id} className="ovx-card" href={buildHash(c.id)}>
+              <span className="ovx-top">
+                <span className="ovx-n mono">{c.n}</span>
+                <span className="ovx-g">{c.group}</span>
+              </span>
+              <strong>{c.title}</strong>
+              <span className="ovx-l">{c.line}</span>
+            </a>
+          ))}
         </div>
       </section>
 

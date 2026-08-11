@@ -1,15 +1,16 @@
-import type { MapNode } from '../../data/processMaps'
+import type { LaneNode } from '../../data/processMaps'
 import { Tag } from '../common/Tag'
 
 const TONE: Record<string, 'grey' | 'burgundy' | 'brass' | 'good' | 'warn' | 'bad' | 'info'> = {
   stage: 'grey',
   decision: 'burgundy',
   evidence: 'info',
+  control: 'brass',
   escalation: 'warn',
   outcome: 'good',
 }
 
-export function ProcessDetail({ node }: { node: MapNode }) {
+export function ProcessDetail({ node }: { node: LaneNode }) {
   return (
     <div className="detail">
       <Tag tone={TONE[node.kind] ?? 'grey'}>{node.kind}</Tag>
@@ -17,9 +18,7 @@ export function ProcessDetail({ node }: { node: MapNode }) {
 
       <h4 className="detail-h">Questions resolved here</h4>
       <ul className="detail-list q">
-        {node.asks.map((a, i) => (
-          <li key={i}>{a}</li>
-        ))}
+        {node.asks.map((a, i) => <li key={i}>{a}</li>)}
       </ul>
 
       <div className="detail-note gap">

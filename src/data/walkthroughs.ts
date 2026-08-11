@@ -8,6 +8,7 @@ export interface WalkStep {
 
 export interface Walkthrough {
   id: string
+  tab: string
   title: string
   corePoint: string
   steps: WalkStep[]
@@ -16,6 +17,7 @@ export interface Walkthrough {
 export const WALKTHROUGHS: Walkthrough[] = [
   {
     "id": "brand-vs-entity",
+    "tab": "Brand vs contracting entity",
     "title": "Illustrative walk-through — a recognised brand, an unfamiliar contracting entity",
     "corePoint": "A famous fascia is context about the sector; the counterparty is whichever legal entity signs the lease.",
     "steps": [
@@ -48,6 +50,7 @@ export const WALKTHROUGHS: Walkthrough[] = [
   },
   {
     "id": "layered-ownership",
+    "tab": "Layered ownership",
     "title": "Illustrative walk-through — layered ownership on a corporate counterparty",
     "corePoint": "Layering is how real estate finances and ring-fences assets; what matters is whether a specific link has no explanation beyond opacity.",
     "steps": [
@@ -80,6 +83,7 @@ export const WALKTHROUGHS: Walkthrough[] = [
   },
   {
     "id": "screening-alert",
+    "tab": "Screening alert",
     "title": "Illustrative walk-through — a screening alert on a corporate counterparty",
     "corePoint": "A screening alert is a name, not a person; identification, the applicable regime and the ownership and control test all come before any outcome.",
     "steps": [

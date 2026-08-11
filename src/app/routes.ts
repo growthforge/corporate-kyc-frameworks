@@ -14,18 +14,22 @@ export interface RouteDef {
   label: string
   short: string
   n: string
+  group: string
 }
 
+/** The information architecture, in the order it should be read. */
+export const NAV_GROUPS = ['Orientation', 'The business', 'The work', 'Reference'] as const
+
 export const ROUTES: RouteDef[] = [
-  { id: 'overview',        label: 'Overview',                short: 'Overview',      n: '01' },
-  { id: 'counterparties',  label: 'Business & Counterparties', short: 'Counterparties', n: '02' },
-  { id: 'operating-model', label: 'KYC Operating Model',     short: 'Operating model', n: '03' },
-  { id: 'process-maps',    label: 'Process Maps',            short: 'Process maps',  n: '04' },
-  { id: 'walkthroughs',    label: 'Walk-throughs',           short: 'Walk-throughs', n: '05' },
-  { id: 'scenarios',       label: 'Scenario Lab',            short: 'Scenario lab',  n: '06' },
-  { id: 'red-flags',       label: 'Red Flags & Triggers',    short: 'Red flags',     n: '07' },
-  { id: 'jargon',          label: 'Jargon Decoder',          short: 'Jargon',        n: '08' },
-  { id: 'role-alignment',  label: 'Role Alignment',          short: 'Role alignment', n: '09' },
+  { id: 'overview',        label: 'Overview',                  short: 'Overview',       n: '01', group: 'Orientation' },
+  { id: 'counterparties',  label: 'Business & Counterparties', short: 'Counterparties', n: '02', group: 'The business' },
+  { id: 'operating-model', label: 'KYC Operating Model',       short: 'Operating model',n: '03', group: 'The business' },
+  { id: 'process-maps',    label: 'Process Maps',              short: 'Process maps',   n: '04', group: 'The work' },
+  { id: 'walkthroughs',    label: 'Walk-throughs',             short: 'Walk-throughs',  n: '05', group: 'The work' },
+  { id: 'scenarios',       label: 'Scenario Lab',              short: 'Scenario lab',   n: '06', group: 'The work' },
+  { id: 'red-flags',       label: 'Red Flags & Triggers',      short: 'Red flags',      n: '07', group: 'Reference' },
+  { id: 'jargon',          label: 'Jargon Decoder',            short: 'Jargon',         n: '08', group: 'Reference' },
+  { id: 'role-alignment',  label: 'Role Alignment',            short: 'Role alignment', n: '09', group: 'Reference' },
 ]
 
 export const ROUTE_IDS = ROUTES.map((r) => r.id)
