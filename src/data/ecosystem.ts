@@ -30,7 +30,7 @@ export const ECOSYSTEM: Ecosystem = {
       "points": [
         "The relationship starts at heads of terms, so due diligence has to conclude before legal commitment rather than after fit-out — a check that happens after the agreement for lease is not really a control.",
         "The role responsibilities translated into practice: a central team completes due diligence and also reviews, approves and quality-checks work completed by relevant business units.",
-        "Where a letting relationship may engage the regulations, the sequence is entity, then activity, then relationship, then qualifying term and rent (at least one month and £10,000 or more a month, in sterling from 30 June 2026) — and then the organisation's own legal and policy analysis.",
+        "Where a letting relationship may engage the regulations, the sequence is fixed: entity, then activity, then relationship, then the qualifying term and rent. That test is a term of at least one month and rent of £10,000 or more a month, in sterling from 30 June 2026. The organisation's own legal and policy analysis comes after that, not before it.",
         "Consistency across several countries is easier to defend from one written standard set at the strictest market, with a dated country annex for local differences, than from an averaged standard.",
         "Leasing, property management and finance each see different change events. A trigger list only works if there is a route from the people who see the change to the people who hold the file."
       ],

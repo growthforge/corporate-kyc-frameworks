@@ -157,7 +157,7 @@ export const RED_FLAGS: SignalGroup[] = [
         "signal": "The file reaches the analyst after commercial commitment, with a short deadline attached.",
         "why": "It asks where the checks sit in the sequence of the deal. Urgency changes prioritisation; it does not change the standard, and an unresolved question does not resolve because a date moved.",
         "more": "The pattern repeats across cases, which makes it a process finding rather than a case problem; or the deadline is being used, perhaps unintentionally, to compress identity and screening work, which is not the part that proportionality can reduce.",
-        "less": "Commercial deadlines are real and the business is not being unreasonable in raising them. Depth can legitimately be proportionate to a short-term letting rather than a long lease; much of the work can run in parallel rather than sequentially; and most delay is waiting for one document rather than analysing it — so the fix is usually asking for exactly the right thing first time."
+        "less": "Commercial deadlines are real and the business is not being unreasonable in raising them. Depth can legitimately be proportionate to a short-term letting rather than a long lease. Much of the work can also run in parallel rather than in sequence. And most delay is waiting for a document rather than analysing it, so the fix is usually asking for exactly the right thing first time."
       }
     ]
   }

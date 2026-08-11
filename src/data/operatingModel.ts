@@ -48,7 +48,7 @@ export const OPERATING_MODEL: {
         "Evidence sufficiency and independence of source"
       ],
       "what": "A review layer sitting over files prepared by relevant business units: checking them, approving where that authority has been assigned, and running quality control, monitoring and quality assurance across the output.",
-      "good": "The reviewer tests whether the reasoning holds rather than whether the boxes are filled — whether the entity identified is the one contracting, whether the evidence relied on came from a source independent of the counterparty, and whether the recorded rationale would lead a different reader to the same conclusion two years later.",
+      "good": "The reviewer tests whether the reasoning holds, not whether the boxes are filled. Is the entity identified the one actually contracting? Did the evidence come from a source independent of the counterparty? And would the recorded rationale lead a different reader to the same conclusion two years later?",
       "judgement": "Reviewing someone else's file is a different skill from producing one, and the judgement is in separating a genuine control weakness from a stylistic preference. The second judgement is scope: whether a gap is one file's problem or a pattern that belongs in the framework layer."
     },
     {
