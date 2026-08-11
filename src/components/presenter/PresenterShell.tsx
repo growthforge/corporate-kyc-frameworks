@@ -49,7 +49,13 @@ export function PresenterShell({ scene, onPrev, onNext, onExit, showHint, childr
       </div>
 
       <main className="pres-stage" id="main">
-        {children}
+        <div className="pres-frame">
+          <p className="pres-basis">
+            <span>Built from</span>
+            {s.basis}
+          </p>
+          {children}
+        </div>
       </main>
 
     </div>

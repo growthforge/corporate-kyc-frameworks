@@ -714,3 +714,44 @@ main { padding: 30px 26px 72px; }
 .wrap.full .pm-principle { margin-bottom: 10px; }
 .sl-toolbar { padding: 8px 14px; }
 .sl-key { padding: 7px 14px; }
+
+/* ─────────────── presenter: one frame for every scene ───────────────
+   Same width, same top, same context strip, no navigation chrome. */
+.pres-frame { max-width: 1240px; margin: 0 auto; }
+.pres-stage .wrap,
+.pres-stage .wrap.wide,
+.pres-stage .wrap.full,
+.pres-stage .ov { max-width: none !important; margin: 0 !important; }
+
+.pres-basis {
+  display: flex; align-items: baseline; gap: 9px;
+  font-size: .755rem; line-height: 1.5; color: var(--muted);
+  padding-bottom: 9px; margin-bottom: 14px; border-bottom: 1px solid var(--line);
+}
+.pres-basis span {
+  flex: none; font-size: .6rem; font-weight: 750; letter-spacing: .13em;
+  text-transform: uppercase; color: var(--brass);
+}
+
+/* navigation chrome has no place mid-presentation — the route already chose */
+.pres-stage .pm-tabs { display: none; }
+
+/* the opening scene should sit in the same frame as the rest, not read as a hero */
+.pres-stage .ov-hero { padding: 0 0 20px; border-bottom: 1px solid var(--line); margin-bottom: 18px; }
+.pres-stage .ov-id { font-size: clamp(1.7rem, 3.1vw, 2.3rem); }
+.pres-stage .ov-cta { display: none; }
+.pres-stage .ov-lede { margin-top: 12px; }
+
+/* walk-through was the one scene that overflowed */
+.pres-stage .wt2 { grid-template-columns: 210px 1fr; gap: 16px; }
+.pres-stage .wt-spine { padding: 12px 11px; }
+.pres-stage .wt-sp { padding: 6px 7px; }
+.pres-stage .wt-sp-t em { display: none; }
+.pres-stage .wt-lead { display: none; }
+.pres-stage .wt-node { padding-bottom: 7px; }
+.pres-stage .wt-card p { font-size: .82rem; }
+
+/* the closing scene had the most empty space — let it breathe deliberately */
+.pres-stage .close-chain { margin-bottom: 20px; }
+.pres-stage .close-limits { margin-top: 18px; }
+.pres-stage .close-final { margin-top: 20px; font-size: 1.08rem; }

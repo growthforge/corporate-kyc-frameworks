@@ -11,10 +11,12 @@ export function OperatingModelPage({ presenting }: { presenting?: boolean }) {
         lede={OPERATING_MODEL.intro}
       />
 
-      <p className="basis">
-        Built from the published role description only. The grouping is mine; McArthurGlen&rsquo;s
-        own operating model, systems and approval routes are not public and are not represented here.
-      </p>
+      {presenting ? null : (
+        <p className="basis">
+          Built from the published role description only. The grouping is mine; McArthurGlen&rsquo;s
+          own operating model, systems and approval routes are not public and are not represented here.
+        </p>
+      )}
 
       <OperatingModel presenting={presenting} />
     </div>

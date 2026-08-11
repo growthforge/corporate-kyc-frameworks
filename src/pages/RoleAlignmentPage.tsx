@@ -7,7 +7,7 @@ export function RoleAlignmentPage({ presenting }: { presenting?: boolean }) {
     <div className="wrap">
       <SectionHeader eyebrow={CLOSING.eyebrow} title={CLOSING.title} />
 
-      <p className="basis">{CLOSING.basis}</p>
+      {presenting ? null : <p className="basis">{CLOSING.basis}</p>}
 
       <section className="close-chain">
         <p className="eyebrow">{CLOSING.chain.t}</p>
