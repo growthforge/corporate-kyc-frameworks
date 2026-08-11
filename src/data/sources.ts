@@ -43,14 +43,9 @@ export const SOURCES: SourceEntry[] = [
     checked: '11 August 2026',
     url: 'https://www.gov.uk/hmrc-internal-manuals/anti-money-laundering-guidance-for-supervised-businesses/amlg2300',
   },
-  {
-    title: 'Companies House — McArthurGlen UK Limited (02810264)',
-    supports:
-      'Corporate registration context used only to illustrate why entity-level analysis matters. No conclusion is drawn about any entity\u2019s regulatory status.',
-    checked: '11 August 2026',
-    url: 'https://find-and-update.company-information.service.gov.uk/company/02810264',
-  },
 ]
+
+export const SOURCES_CHECKED = 'All sources checked 11 August 2026.'
 
 export const SOURCE_NOTE =
   'Company facts are taken from current public McArthurGlen material. Regulatory statements are framework-level and are not applied to any specific McArthurGlen entity. Nothing here reflects internal procedures, systems or thresholds.'

@@ -282,7 +282,7 @@ export const PROCESS_MAPS: LaneMap[] = [
         "from": "purpose",
         "to": "entity",
         "kind": "handoff",
-        "label": "relationship passed"
+        "label": ""
       },
       {
         "from": "entity",
@@ -294,13 +294,13 @@ export const PROCESS_MAPS: LaneMap[] = [
         "from": "entity",
         "to": "registers",
         "kind": "handoff",
-        "label": "registry check"
+        "label": ""
       },
       {
         "from": "registers",
         "to": "control",
         "kind": "handoff",
-        "label": "registry evidence"
+        "label": ""
       },
       {
         "from": "ownership",
@@ -312,7 +312,7 @@ export const PROCESS_MAPS: LaneMap[] = [
         "from": "ownership",
         "to": "request",
         "kind": "handoff",
-        "label": "chain incomplete"
+        "label": ""
       },
       {
         "from": "control",
@@ -324,25 +324,25 @@ export const PROCESS_MAPS: LaneMap[] = [
         "from": "control",
         "to": "lists",
         "kind": "handoff",
-        "label": "screen the set"
+        "label": ""
       },
       {
         "from": "lists",
         "to": "risk",
         "kind": "handoff",
-        "label": "alerts resolved"
+        "label": ""
       },
       {
         "from": "request",
         "to": "screening",
         "kind": "handoff",
-        "label": "evidence returned"
+        "label": ""
       },
       {
         "from": "screening",
         "to": "escalate",
         "kind": "escalate",
-        "label": "credible concern"
+        "label": ""
       },
       {
         "from": "screening",
@@ -352,27 +352,21 @@ export const PROCESS_MAPS: LaneMap[] = [
       },
       {
         "from": "risk",
-        "to": "request",
-        "kind": "loop",
-        "label": "information requested"
-      },
-      {
-        "from": "risk",
         "to": "edd",
         "kind": "flow",
-        "label": "trigger named"
+        "label": ""
       },
       {
         "from": "risk",
         "to": "approve",
         "kind": "escalate",
-        "label": "above the analyst"
+        "label": ""
       },
       {
         "from": "risk",
         "to": "corrob",
         "kind": "handoff",
-        "label": "further evidence"
+        "label": ""
       },
       {
         "from": "corrob",
@@ -384,7 +378,7 @@ export const PROCESS_MAPS: LaneMap[] = [
         "from": "edd",
         "to": "decision",
         "kind": "escalate",
-        "label": "decision-ready"
+        "label": ""
       },
       {
         "from": "approve",
@@ -396,13 +390,13 @@ export const PROCESS_MAPS: LaneMap[] = [
         "from": "escalate",
         "to": "decision",
         "kind": "flow",
-        "label": "outcome recorded"
+        "label": ""
       },
       {
         "from": "decision",
         "to": "commit",
         "kind": "handoff",
-        "label": "outcome returns"
+        "label": ""
       }
     ]
   },
@@ -671,13 +665,13 @@ export const PROCESS_MAPS: LaneMap[] = [
         "from": "d_declared",
         "to": "v_registry",
         "kind": "handoff",
-        "label": "verify"
+        "label": ""
       },
       {
         "from": "d_declared",
         "to": "q_grade",
         "kind": "handoff",
-        "label": "self-declared"
+        "label": ""
       },
       {
         "from": "v_registry",
@@ -689,19 +683,19 @@ export const PROCESS_MAPS: LaneMap[] = [
         "from": "v_registry",
         "to": "c_articles",
         "kind": "handoff",
-        "label": "constitution"
+        "label": ""
       },
       {
         "from": "v_chain",
         "to": "v_25",
         "kind": "flow",
-        "label": "aggregate"
+        "label": ""
       },
       {
         "from": "v_chain",
         "to": "q_grade",
         "kind": "handoff",
-        "label": "source per layer"
+        "label": ""
       },
       {
         "from": "v_25",
@@ -737,7 +731,7 @@ export const PROCESS_MAPS: LaneMap[] = [
         "from": "v_persons",
         "to": "c_sanctions",
         "kind": "handoff",
-        "label": "separate test"
+        "label": ""
       },
       {
         "from": "q_grade",
@@ -749,13 +743,7 @@ export const PROCESS_MAPS: LaneMap[] = [
         "from": "q_stop",
         "to": "d_refresh",
         "kind": "handoff",
-        "label": "request evidence"
-      },
-      {
-        "from": "d_refresh",
-        "to": "v_chain",
-        "kind": "loop",
-        "label": "re-trace"
+        "label": ""
       },
       {
         "from": "q_stop",
@@ -767,7 +755,7 @@ export const PROCESS_MAPS: LaneMap[] = [
         "from": "c_nominee",
         "to": "q_escalate",
         "kind": "escalate",
-        "label": "undisclosed"
+        "label": ""
       },
       {
         "from": "v_persons",
@@ -779,13 +767,13 @@ export const PROCESS_MAPS: LaneMap[] = [
         "from": "c_sanctions",
         "to": "v_position",
         "kind": "handoff",
-        "label": "control stated"
+        "label": ""
       },
       {
         "from": "q_escalate",
         "to": "v_position",
         "kind": "handoff",
-        "label": "carried forward"
+        "label": ""
       }
     ],
     "legend": "Lanes read downward: what was disclosed, what was independently proved, what confers control without ownership, and what remains ungraded or unattributed."
@@ -1056,13 +1044,13 @@ export const PROCESS_MAPS: LaneMap[] = [
         "from": "strands",
         "to": "identifiers",
         "kind": "flow",
-        "label": "resolve subject"
+        "label": ""
       },
       {
         "from": "strands",
         "to": "hold",
         "kind": "handoff",
-        "label": "sanctions strand"
+        "label": ""
       },
       {
         "from": "hold",
@@ -1086,37 +1074,31 @@ export const PROCESS_MAPS: LaneMap[] = [
         "from": "match",
         "to": "owncontrol",
         "kind": "handoff",
-        "label": "possible match"
+        "label": ""
       },
       {
         "from": "match",
         "to": "pepstatus",
         "kind": "handoff",
-        "label": "PEP strand"
+        "label": ""
       },
       {
         "from": "match",
         "to": "credibility",
         "kind": "handoff",
-        "label": "media strand"
+        "label": ""
       },
       {
         "from": "match",
         "to": "record",
         "kind": "flow",
-        "label": "discounted"
+        "label": ""
       },
       {
         "from": "owncontrol",
         "to": "escalation",
         "kind": "escalate",
-        "label": "confirmed or undetermined"
-      },
-      {
-        "from": "owncontrol",
-        "to": "identifiers",
-        "kind": "loop",
-        "label": "new connected party"
+        "label": ""
       },
       {
         "from": "escalation",
@@ -1134,7 +1116,7 @@ export const PROCESS_MAPS: LaneMap[] = [
         "from": "pepstatus",
         "to": "escalation",
         "kind": "escalate",
-        "label": "approval required"
+        "label": ""
       },
       {
         "from": "pepedd",
@@ -1152,7 +1134,7 @@ export const PROCESS_MAPS: LaneMap[] = [
         "from": "credibility",
         "to": "escalation",
         "kind": "escalate",
-        "label": "possible suspicion"
+        "label": ""
       },
       {
         "from": "relevance",
@@ -1408,7 +1390,7 @@ export const PROCESS_MAPS: LaneMap[] = [
         "from": "onboarded",
         "to": "illus",
         "kind": "handoff",
-        "label": "what can change"
+        "label": ""
       },
       {
         "from": "illus",
@@ -1432,7 +1414,7 @@ export const PROCESS_MAPS: LaneMap[] = [
         "from": "control_ev",
         "to": "intake",
         "kind": "handoff",
-        "label": "reported"
+        "label": ""
       },
       {
         "from": "party_ev",
@@ -1450,7 +1432,7 @@ export const PROCESS_MAPS: LaneMap[] = [
         "from": "monitor",
         "to": "intake",
         "kind": "handoff",
-        "label": "surfaced"
+        "label": ""
       },
       {
         "from": "intake",
@@ -1474,31 +1456,25 @@ export const PROCESS_MAPS: LaneMap[] = [
         "from": "conclude",
         "to": "escalate",
         "kind": "escalate",
-        "label": "unresolved"
+        "label": ""
       },
       {
         "from": "conclude",
         "to": "refreshed",
         "kind": "handoff",
-        "label": "position moves"
+        "label": ""
       },
       {
         "from": "escalate",
         "to": "newstate",
         "kind": "handoff",
-        "label": "determination"
+        "label": ""
       },
       {
         "from": "refreshed",
         "to": "newstate",
         "kind": "flow",
         "label": ""
-      },
-      {
-        "from": "newstate",
-        "to": "active",
-        "kind": "loop",
-        "label": "next cycle"
       }
     ]
   }

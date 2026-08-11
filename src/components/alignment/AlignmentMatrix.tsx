@@ -12,9 +12,7 @@ export function AlignmentMatrix() {
         <div className="am-row" key={r.area}>
           <div className="am-area"><strong>{r.area}</strong></div>
           <div className="am-ev">{r.evidence}</div>
-          <div className="am-where">
-            <a href={r.route}>{r.where}</a>
-          </div>
+          <div className="am-where">{r.where}</div>
         </div>
       ))}
     </div>

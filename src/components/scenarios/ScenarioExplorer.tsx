@@ -4,12 +4,10 @@ import { DEC_CLASS } from './DecisionSpectrum'
 export function ScenarioExplorer({ s }: { s: Scenario }) {
   return (
     <div className="scx">
-      <p className="illus-note">Illustrative scenario · not a real counterparty</p>
-
       {/* the analytical grid: facts against gaps, then the pivot and the actions */}
       <div className="scx-grid">
         <section className="scx-q known">
-          <p className="eyebrow">What we know</p>
+          <p className="eyebrow">What is established</p>
           <ul>{s.known.map((k, i) => <li key={i}>{k}</li>)}</ul>
         </section>
         <section className="scx-q missing">
@@ -24,7 +22,7 @@ export function ScenarioExplorer({ s }: { s: Scenario }) {
       </section>
 
       <section className="scx-actions">
-        <p className="eyebrow">What I would investigate</p>
+        <p className="eyebrow">What the file needs next</p>
         <ol>{s.investigate.map((v, i) => <li key={i}>{v}</li>)}</ol>
       </section>
 

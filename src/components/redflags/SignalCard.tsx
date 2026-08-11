@@ -3,10 +3,7 @@ import type { Signal } from '../../data/redFlags'
 export function SignalCard({ s }: { s: Signal }) {
   return (
     <article className="sig">
-      <div className="sig-signal">
-        <p className="eyebrow">Signal</p>
-        <p className="sig-t">{s.signal}</p>
-      </div>
+      <p className="sig-t">{s.signal}</p>
       <div className="sig-why">
         <p className="eyebrow">Why it matters</p>
         <p>{s.why}</p>

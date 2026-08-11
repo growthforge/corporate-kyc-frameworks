@@ -21,6 +21,7 @@ export function PresenterShell({ scene, onPrev, onNext, onExit, showHint, childr
           <span className="pres-n mono">
             {String(scene + 1).padStart(2, '0')} / {String(PRESENTER_SCENES.length).padStart(2, '0')}
           </span>
+          {showHint ? <span className="pres-cue">press → to continue</span> : null}
           <div>
             <strong>{s.title}</strong>
             <em>{s.note}</em>
@@ -51,7 +52,6 @@ export function PresenterShell({ scene, onPrev, onNext, onExit, showHint, childr
         {children}
       </main>
 
-      {showHint ? <p className="pres-hint no-print">PRESS → TO CONTINUE</p> : null}
     </div>
   )
 }

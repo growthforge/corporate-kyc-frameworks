@@ -102,7 +102,7 @@ main { padding: 30px 26px 72px; }
 }
 .drawer.wide { width: min(620px, 94vw); }
 .drawer.on { transform: none; }
-.drawer-head { display: flex; gap: 14px; align-items: flex-start; padding: 18px 20px 14px; border-bottom: 1px solid var(--line); }
+.drawer-head { display: flex; gap: 14px; align-items: flex-start; justify-content: space-between; padding: 18px 20px 14px; border-bottom: 1px solid var(--line); }
 .drawer-title { font-size: 1.08rem; margin-top: 4px; }
 .drawer-body { padding: 18px 20px 28px; overflow-y: auto; }
 
@@ -695,3 +695,22 @@ main { padding: 30px 26px 72px; }
 .pres-stage .om-body.tight { padding: 0 18px 12px 62px; }
 .pres-stage .om-letter { width: 26px; height: 26px; font-size: .78rem; }
 .pres-stage .om-head-t strong { font-size: .95rem; }
+
+/* presenter cue lives in the bar, not over the slide */
+.pres-cue { font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; color: #8f8192;
+  border: 1px solid var(--ink-3); border-radius: 999px; padding: 3px 9px; }
+/* overview: stop the grid stretching a short card, and let the role list flow */
+.ov-two { align-items: start; }
+.ov-areas { display: block; columns: 2; column-gap: 22px; }
+.ov-areas li { break-inside: avoid; margin-bottom: 3px; }
+/* red flags: the panels should not stretch to match each other */
+.sig-split { align-items: start; }
+.src-checked { font-size: .74rem; color: var(--muted); margin-top: 8px; }
+.sig-t { font-size: .95rem; font-weight: 620; line-height: 1.4; }
+/* process maps: get the colour key above the fold at 1366x768 */
+.wrap.full .sec-head { margin-bottom: 14px; padding-bottom: 12px; }
+.wrap.full .sec-lede { margin-top: 6px; }
+.wrap.full .pm-tabs { margin-bottom: 10px; }
+.wrap.full .pm-principle { margin-bottom: 10px; }
+.sl-toolbar { padding: 8px 14px; }
+.sl-key { padding: 7px 14px; }

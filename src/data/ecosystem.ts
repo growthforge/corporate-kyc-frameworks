@@ -51,7 +51,7 @@ export const ECOSYSTEM: Ecosystem = {
       "id": "brand-partners",
       "forms": ["Subsidiary", "Franchisee", "Licensee", "Distributor", "Operator"],
       "ask": "Which entity signs?",
-      "label": "Brand Partners & tenants",
+      "label": "Brand partners & tenants",
       "short": "The entity on the lease, not the fascia",
       "what": "The occupier of the unit. The brand on the shopfront may be operating through its own subsidiary, a franchisee, a licensee, a distributor or a third-party retail operator — and only one of those signs the lease.",
       "points": [

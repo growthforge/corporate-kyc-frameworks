@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { SCENARIOS, type Decision } from '../data/scenarios'
 import { ScenarioCard } from '../components/scenarios/ScenarioCard'
 import { ScenarioExplorer } from '../components/scenarios/ScenarioExplorer'
@@ -9,12 +9,6 @@ import { SectionHeader } from '../components/common/SectionHeader'
 export function ScenarioLabPage({ presenting }: { presenting?: boolean }) {
   const [open, setOpen] = useState<string | null>(null)
   const [filter, setFilter] = useState<Decision | null>(null)
-
-  const counts = useMemo(() => {
-    const c: Record<string, number> = {}
-    SCENARIOS.forEach((s) => (c[s.decision] = (c[s.decision] ?? 0) + 1))
-    return c
-  }, [])
 
   const shown = filter ? SCENARIOS.filter((s) => s.decision === filter) : SCENARIOS
   const s = SCENARIOS.find((x) => x.id === open) ?? null
@@ -27,10 +21,10 @@ export function ScenarioLabPage({ presenting }: { presenting?: boolean }) {
         lede="Four decision forms, not two. Each scenario separates what is known from what is missing and names the one point that actually moves the outcome."
       />
 
-      <DecisionSpectrum counts={counts} active={filter} onPick={setFilter} />
+      <DecisionSpectrum active={filter} onPick={setFilter} />
 
       <p className="hint" aria-live="polite">
-        {filter ? `${shown.length} scenario${shown.length === 1 ? '' : 's'} reaching ${filter}` : `${SCENARIOS.length} illustrative scenarios`}
+        {filter ? `Showing ${shown.length} of ${SCENARIOS.length} — ${filter}` : `${SCENARIOS.length} illustrative scenarios. Select a decision form to filter.`}
       </p>
 
       <div className={`grid g3 sc-grid${presenting ? ' presenting' : ''}`}>

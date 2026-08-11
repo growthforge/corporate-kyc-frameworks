@@ -17,12 +17,11 @@ const BLURB: Record<Decision, string> = {
 }
 
 interface Props {
-  counts: Record<string, number>
   active: Decision | null
   onPick: (d: Decision | null) => void
 }
 
-export function DecisionSpectrum({ counts, active, onPick }: Props) {
+export function DecisionSpectrum({ active, onPick }: Props) {
   return (
     <div className="spectrum" role="group" aria-label="Filter scenarios by decision">
       {DECISIONS.map((d) => {
@@ -34,7 +33,6 @@ export function DecisionSpectrum({ counts, active, onPick }: Props) {
             aria-pressed={on}
             onClick={() => onPick(on ? null : d)}
           >
-            <span className="sp-n mono">{counts[d] ?? 0}</span>
             <strong>{d}</strong>
             <em>{BLURB[d]}</em>
           </button>

@@ -8,7 +8,7 @@ const COL_W = 146
 const LANE_H = 104
 const NW = 122
 const NH = 58
-const PAD_T = 34        // column ruler
+const PAD_T = 12
 const PAD_B = 16
 const PAD_R = 26
 
@@ -51,7 +51,7 @@ export function SwimlaneMap({ map, activeId, onSelect }: Props) {
      lets the reader pan. Never shrink below 0.62 — text stops being legible. */
   const fit = useCallback(() => {
     const cw = wrapRef.current?.clientWidth ?? W
-    setZoom(Math.max(0.7, Math.min(1, +(cw / W).toFixed(3))))
+    setZoom(Math.min(1, +((cw - 6) / W).toFixed(3)))
   }, [W])
 
   const natural = useCallback(() => {
@@ -64,7 +64,7 @@ export function SwimlaneMap({ map, activeId, onSelect }: Props) {
   useEffect(() => {
     const id = window.requestAnimationFrame(() => {
       const cw = wrapRef.current?.clientWidth ?? W
-      setZoom(Math.max(0.84, Math.min(1, +((cw - 4) / W).toFixed(3))))
+      setZoom(Math.min(1, +((cw - 6) / W).toFixed(3)))
       if (wrapRef.current) wrapRef.current.scrollLeft = 0
     })
     onSelect(null)
@@ -208,12 +208,6 @@ export function SwimlaneMap({ map, activeId, onSelect }: Props) {
             <line x1={GUTTER} y1={PAD_T} x2={GUTTER} y2={PAD_T + lanes * LANE_H} className="sl-rule strong" />
             <line x1={0} y1={PAD_T + lanes * LANE_H} x2={W} y2={PAD_T + lanes * LANE_H} className="sl-rule" />
 
-            {/* column ruler */}
-            {Array.from({ length: cols }, (_, c) => (
-              <text key={c} x={GUTTER + c * COL_W + COL_W / 2} y={20} className="sl-col-n">
-                {String(c + 1).padStart(2, '0')}
-              </text>
-            ))}
 
             {/* edges under nodes */}
             {map.edges.map((e, i) => {
@@ -231,15 +225,7 @@ export function SwimlaneMap({ map, activeId, onSelect }: Props) {
                     fill="none"
                     markerEnd={marker}
                   />
-                  {e.label && hot ? (
-                    <text
-                      x={(a.cx + b.cx) / 2}
-                      y={a.n.lane === b.n.lane ? a.cy - 10 : (a.cy + b.cy) / 2 - 6}
-                      className="sl-edge-l"
-                    >
-                      {e.label}
-                    </text>
-                  ) : null}
+
                 </g>
               )
             })}
