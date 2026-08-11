@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Maximize2, Minus, Plus, RotateCcw } from 'lucide-react'
 import type { LaneMap, LaneNode } from '../../data/processMaps'
 
@@ -49,26 +49,29 @@ export function SwimlaneMap({ map, activeId, onSelect }: Props) {
 
   /* Fit shows the whole shape; the default keeps labels at a readable size and
      lets the reader pan. Never shrink below 0.62 — text stops being legible. */
-  const fit = useCallback(() => {
-    const cw = wrapRef.current?.clientWidth ?? W
-    setZoom(Math.min(1, +((cw - 6) / W).toFixed(3)))
+  /* Track the real container width. Measuring once on mount was wrong: the width
+     changes when a tab switches or the page gains a scrollbar, which left the last
+     column clipped. A ResizeObserver keeps the fit exact at every width. */
+  const [userZoom, setUserZoom] = useState<number | null>(null)
+  const userZoomRef = useRef<number | null>(null)
+  useEffect(() => { userZoomRef.current = userZoom }, [userZoom])
+  useEffect(() => {
+    const el = wrapRef.current
+    if (!el) return
+    const apply = () => {
+      const cw = el.clientWidth
+      if (cw > 0 && userZoomRef.current === null) setZoom(Math.min(1, +((cw - 2) / W).toFixed(4)))
+    }
+    apply()
+    const ro = new ResizeObserver(apply)
+    ro.observe(el)
+    return () => ro.disconnect()
   }, [W])
 
-  const natural = useCallback(() => {
-    setZoom(1)
-    if (wrapRef.current) wrapRef.current.scrollLeft = 0
-  }, [])
-
-  /* open showing the whole shape — that is the point of a swimlane — but never
-     below the size at which the labels stop being readable on a laptop. */
   useEffect(() => {
-    const id = window.requestAnimationFrame(() => {
-      const cw = wrapRef.current?.clientWidth ?? W
-      setZoom(Math.min(1, +((cw - 6) / W).toFixed(3)))
-      if (wrapRef.current) wrapRef.current.scrollLeft = 0
-    })
+    setUserZoom(null)
     onSelect(null)
-    return () => window.cancelAnimationFrame(id)
+    if (wrapRef.current) wrapRef.current.scrollLeft = 0
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [map.id])
 
@@ -136,17 +139,21 @@ export function SwimlaneMap({ map, activeId, onSelect }: Props) {
       <div className="sl-toolbar no-print">
         <span className="sl-legend">{map.legend}</span>
         <div className="sl-zoom">
-          <button className="icon-btn" onClick={() => setZoom((z) => Math.max(0.55, +(z - 0.15).toFixed(2)))} aria-label="Zoom out">
+          <button className="icon-btn" onClick={() => { const z = Math.max(0.5, +(zoom - 0.15).toFixed(2)); setUserZoom(z); setZoom(z) }} aria-label="Zoom out">
             <Minus size={14} aria-hidden="true" />
           </button>
           <span className="sl-pct mono">{Math.round(zoom * 100)}%</span>
-          <button className="icon-btn" onClick={() => setZoom((z) => Math.min(1.9, +(z + 0.15).toFixed(2)))} aria-label="Zoom in">
+          <button className="icon-btn" onClick={() => { const z = Math.min(2, +(zoom + 0.15).toFixed(2)); setUserZoom(z); setZoom(z) }} aria-label="Zoom in">
             <Plus size={14} aria-hidden="true" />
           </button>
-          <button className="icon-btn" onClick={fit} aria-label="Fit whole diagram to view">
+          <button
+            className="icon-btn"
+            onClick={() => { setUserZoom(null); const cw = wrapRef.current?.clientWidth ?? W; setZoom(Math.min(1, +((cw - 2) / W).toFixed(4))) }}
+            aria-label="Fit whole diagram to view"
+          >
             <Maximize2 size={14} aria-hidden="true" />
           </button>
-          <button className="icon-btn" onClick={() => { natural(); onSelect(null) }} aria-label="Reset diagram">
+          <button className="icon-btn" onClick={() => { setUserZoom(1); setZoom(1); if (wrapRef.current) wrapRef.current.scrollLeft = 0; onSelect(null) }} aria-label="Actual size">
             <RotateCcw size={14} aria-hidden="true" />
           </button>
         </div>
