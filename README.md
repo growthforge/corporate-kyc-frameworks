@@ -60,3 +60,15 @@ fonts, icons or images. It works offline once loaded.
 
 Vite · React · TypeScript · Tailwind CSS · hash-based routing (so direct refresh works on GitHub
 Pages without server rewrites).
+
+## Deployment
+
+Published with GitHub Pages from `main` + `/docs`. The `docs/` directory is the built output,
+produced with the repository base path:
+
+```bash
+npm run build:pages
+```
+
+Routing is hash-based, so a direct refresh of any section works on Pages without a server
+rewrite. `npm run build` remains the plain local build, served from `/`.
