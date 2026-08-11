@@ -421,7 +421,7 @@ main { padding: 30px 26px 72px; }
 .sl-pct { font-size: .68rem; color: var(--muted); min-width: 34px; text-align: center; }
 .sl-canvas { cursor: grab; overflow-x: auto; overflow-y: hidden; touch-action: pan-x; }
 .sl-canvas:active { cursor: grabbing; }
-.sl { display: block; }
+.sl { display: block; height: auto; }
 
 .sl-band { fill: var(--card); }
 .sl-band.alt { fill: #faf7f9; }
